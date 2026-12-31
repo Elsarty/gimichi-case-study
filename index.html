@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gimichi LLC — 7-Year 3-Statement Model &amp; DCF Valuation | Bassem Elsarty</title>
+  <meta name="description" content="Hypothetical pre-launch financial modeling case study (FY2027–FY2033, VAT-exclusive Nominal EGP): 84-month IFRS 15 net-agent 3-statement model, Operating DCF EV (32.91% Cost of Equity, 5.0x exit EBITDA), Exit-Only Investor NPV &amp; IRR, discounted unit economics, 5x5 sensitivity grid, and operating-driver stress tests by Bassem Elsarty." />
+  <link rel="canonical" href="https://elsarty.github.io/gimichi-case-study/" />
+
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://elsarty.github.io/gimichi-case-study/" />
+  <meta property="og:title" content="Gimichi LLC — 7-Year 3-Statement Model &amp; DCF Valuation | Bassem Elsarty" />
+  <meta property="og:description" content="Hypothetical pre-launch financial modeling case study (FY2027–FY2033, VAT-exclusive Nominal EGP): 84-month IFRS 15 net-agent 3-statement model, Operating DCF EV (32.91% Ke, 5.0x exit EBITDA), Exit-Only Investor NPV &amp; IRR, discounted unit economics, and sensitivity analysis." />
+  <meta property="og:image" content="https://elsarty.github.io/gimichi-case-study/og_preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Gimichi LLC — 7-Year 3-Statement Model and DCF Valuation Case Study (Base Case: 53.5M EGP FY2033 Net Revenue, 15.7M EGP Operating DCF EV, 44.8% IRR)" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gimichi LLC — 7-Year 3-Statement Model &amp; DCF Valuation | Bassem Elsarty" />
+  <meta name="twitter:description" content="Hypothetical pre-launch financial modeling case study (FY2027–FY2033, Nominal EGP): 84-month IFRS 15 net-agent 3-statement model, Operating DCF EV (32.91% Ke, 5.0x exit), Exit-Only IRR (44.8%), and operating-driver stress tests." />
+  <meta name="twitter:image" content="https://elsarty.github.io/gimichi-case-study/og_preview.png" />
+  <meta name="twitter:image:alt" content="Gimichi LLC — 7-Year 3-Statement Model and DCF Valuation Case Study (Base Case: 53.5M EGP FY2033 Net Revenue, 15.7M EGP Operating DCF EV, 44.8% IRR)" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0F14'/%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='none' stroke='%23C8A96A' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='15' font-weight='700' fill='%23C8A96A'%3EG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-mark" aria-label="Gimichi Case Study Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">GIMICHI LLC</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-tag">FY2027&ndash;FY2033</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary Navigation">
+        <a href="#overview">Overview</a>
+        <a href="#charts">Trajectories</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#gallery">Model Previews</a>
+        <a href="#access">Access</a>
+      </nav>
+      <a href="./Gimichi_Investment_TearSheet_Public.pdf" class="btn btn-sm btn-outline" target="_blank" rel="noopener noreferrer" id="nav-preview-pdf">
+        Preview Tear Sheet (PDF)
+      </a>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="noscript-banner">
+      <div class="container">
+        <p class="noscript-title">JavaScript is disabled &mdash; displaying static Base Case summary (FY2027&ndash;FY2033, VAT-Exclusive Nominal EGP).</p>
+        <p class="noscript-body">
+          <strong>Base Case Snapshot:</strong> 10,500,000 EGP Paid-In Capital (0 EGP Debt) &middot; FY2033 Net Completed GMV: 426,289,246 EGP &middot;
+          FY2033 Net Revenue (IFRS 15 Agent): 53,526,300 EGP (63.13% Y1&ndash;Y7 CAGR from 2,839,964 EGP FY2027) &middot;
+          FY2033 EBITDA: 20,495,012 EGP (38.29% margin; 83.11% Gross Margin) &middot;
+          Operating DCF Enterprise Value (32.91% K<sub>e</sub>, 5.0x Exit): 15,667,339 EGP &middot;
+          Exit-Only Investor NPV (FY33 CIT Payable deducted): 8,586,949 EGP &middot; Founder IRR: 44.76% (13.32x Nominal / 6.55x Real MOIC) &middot;
+          Trough Monthly Cash: 2,341,729 EGP (M25). Enable JavaScript to explore Downside / Base / Upside scenarios, interactive charts, and sensitivity matrices, or
+          <a href="./Gimichi_Investment_TearSheet_Public.pdf" download="Gimichi_Investment_TearSheet.pdf">download the 3-page Tear Sheet (PDF)</a>.
+        </p>
+      </div>
+    </div>
+  </noscript>
+
+  <main id="top">
+    <!-- Section 1: Hero & Attribution Header -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="pill pill-gold" id="hero-currency-badge">CURRENCY: EGP</span>
+          <span class="pill pill-neutral" id="hero-horizon-badge">FY2027&ndash;FY2033 &middot; 84M + 7Y</span>
+          <span class="pill pill-emerald">HYPOTHETICAL CASE STUDY</span>
+        </div>
+
+        <h1 class="hero-title">Gimichi LLC &mdash; 7-Year 3-Statement Model &amp; DCF Valuation</h1>
+        <p class="hero-subtitle" id="hero-subtitle">
+          Hypothetical Pre-Launch Financial Modeling Case Study &middot; 84-Month Operating &amp; Valuation Model (FY2027&ndash;FY2033, VAT-Exclusive Nominal EGP)
+        </p>
+        <p class="hero-disclaimer">
+          Hypothetical pre-launch financial modeling case study anchored to late-2026 Egyptian statutory headline rates (operational tax/VAT mechanics simplified) &mdash; not an operating business or fundraising offer.
+        </p>
+        <p class="hero-credit">
+          Prepared by <strong>Bassem Elsarty</strong>
+          <span class="credit-sep">&middot;</span>
+          BBA Finance
+        </p>
+
+        <div class="hero-actions">
+          <a href="./Gimichi_Investment_TearSheet_Public.pdf" download="Gimichi_Investment_TearSheet.pdf" class="btn btn-primary" id="cta-download-pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download 3-Page Tear Sheet (PDF)
+          </a>
+          <button type="button" class="btn btn-secondary" id="cta-request-model">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Request Full 84-Month Model (.xlsx)
+          </button>
+        </div>
+
+        <div class="structure-drawer-bar">
+          <button type="button" class="structure-toggle-btn" id="structure-drawer-toggle" aria-expanded="false" aria-controls="structure-panel">
+            <span id="structure-drawer-label">View Model Structure (10 Worksheets)</span>
+            <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+        </div>
+        <div class="structure-panel" id="structure-panel" hidden>
+          <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally &rarr;</div>
+          <div class="table-scroll">
+            <table class="data-table structure-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Worksheet Tab</th>
+                  <th>Financial &amp; Operating Scope</th>
+                </tr>
+              </thead>
+              <tbody id="structure-sheets-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Executive KPI Strip + Reconciled Two-Part Valuation Bridge + Dual Unit Economics -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker">FINANCIAL SUMMARY &amp; INTERACTIVE SCENARIO EXPLORER</span>
+            <h2 class="section-title">Key Financial, Valuation &amp; Unit Economics Outputs</h2>
+            <p class="section-desc">
+              Interactive scenario explorer switching across precomputed model cases (<code>Downside</code>, <code>Base</code>, <code>Upside</code>) in VAT-exclusive Nominal EGP.
+            </p>
+          </div>
+          <div class="scenario-switcher" role="tablist" aria-label="Precomputed Scenario Selector" id="scenario-switcher">
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-scenario="downside" id="btn-scenario-downside">
+              Downside
+            </button>
+            <button type="button" class="scenario-btn is-active" role="tab" aria-selected="true" data-scenario="base" id="btn-scenario-base">
+              Base
+            </button>
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-scenario="upside" id="btn-scenario-upside">
+              Upside
+            </button>
+          </div>
+        </div>
+
+        <!-- 8 Crisp KPI Cards -->
+        <div class="kpi-grid" id="kpi-grid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Reconciled Two-Part Valuation Bridge -->
+        <div class="card bridge-card">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker">RECONCILED VALUATION BRIDGE &middot; TWO-PART DCF &amp; FOUNDER RETURN</span>
+              <h3 class="card-title">Section A: Operating DCF EV vs. Section B: Exit-Only Founder Equity Return</h3>
+            </div>
+            <span class="pill pill-gold" id="bridge-scenario-pill">BASE CASE</span>
+          </div>
+          <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally &rarr;</div>
+          <div class="table-scroll">
+            <table class="data-table bridge-table" aria-label="Reconciled Two-Part Valuation Bridge">
+              <thead>
+                <tr>
+                  <th>Valuation &amp; Return Component</th>
+                  <th>Methodology / Basis</th>
+                  <th class="num">Projected Value (EGP)</th>
+                  <th class="num">Key Metric / Note</th>
+                </tr>
+              </thead>
+              <tbody id="valuation-bridge-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footnote" id="bridge-footnote"></div>
+        </div>
+
+        <!-- Dual Unit Economics Card (Undiscounted & Discounted @ Nominal Ke) -->
+        <div class="card unit-econ-card">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker" id="unit-econ-kicker">COHORT UNIT ECONOMICS &middot; UNDISCOUNTED &amp; DISCOUNTED (@ 32.91% K<sub>e</sub>)</span>
+              <h3 class="card-title">Buyer &amp; Seller LTV / CAC &amp; Payback</h3>
+            </div>
+            <span class="pill pill-gold" id="unit-econ-scenario-pill">BASE CASE</span>
+          </div>
+          <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally &rarr;</div>
+          <div class="table-scroll">
+            <table class="data-table unit-econ-table" aria-label="Buyer and Seller Unit Economics">
+              <thead>
+                <tr>
+                  <th>Marketplace Cohort</th>
+                  <th class="num">Paid CAC (Y1)</th>
+                  <th class="num">Y1 Blended CAC</th>
+                  <th class="num">Undisc. LTV / Paid CAC</th>
+                  <th class="num" id="th-disc-paid-cac">Disc. LTV / Paid CAC (@ 32.91%)</th>
+                  <th class="num">Disc. LTV / Blended CAC</th>
+                  <th class="num">Paid CAC Payback</th>
+                </tr>
+              </thead>
+              <tbody id="unit-economics-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footnote" id="unit-economics-footnote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Charts (Chart.js) -->
+    <section class="section section-alt" id="charts">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">7-YEAR OPERATING &amp; 84-MONTH LIQUIDITY TRAJECTORIES</span>
+          <h2 class="section-title">Net Revenue, Gross Profit, EBITDA Margin &amp; 84-Month Cash J-Curve</h2>
+          <p class="section-desc" id="charts-scenario-note">
+            Displaying complete 7-year operating trajectories and 84-month monthly ending cash balances across precomputed model cases (Nominal EGP).
+          </p>
+        </div>
+
+        <div class="charts-grid">
+          <!-- Chart 1 -->
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <span class="card-kicker">CHART 01 &middot; OPERATING SCALE &amp; MARGIN EXPANSION</span>
+                <h3 class="card-title" id="chart1-title">Annual Net Revenue, GP &amp; EBITDA Margin (FY2027&ndash;FY2033)</h3>
+              </div>
+              <span class="pill pill-gold" id="chart1-badge">BASE CASE &middot; 7Y</span>
+            </div>
+            <div class="chart-canvas-wrap" id="chart1-wrap">
+              <canvas id="revenueEbitdaChart" aria-label="7-Year Annual Net Revenue, Gross Profit, and EBITDA Margin Chart"></canvas>
+            </div>
+            <div class="chart-footnote" id="chart1-footnote"></div>
+          </div>
+
+          <!-- Chart 2 -->
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <span class="card-kicker">CHART 02 &middot; MONTHLY LIQUIDITY &amp; FLOOR PROTECTION</span>
+                <h3 class="card-title" id="chart2-title">84-Month Cash J-Curve &amp; Liquidity Floor (M1&ndash;M84)</h3>
+              </div>
+              <span class="pill pill-gold" id="chart2-badge">BASE CASE &middot; 84M</span>
+            </div>
+            <div class="chart-canvas-wrap" id="chart2-wrap">
+              <canvas id="cashJCurveChart" aria-label="84-Month Cash J-Curve and Liquidity Floor Chart"></canvas>
+            </div>
+            <div class="chart-footnote" id="chart2-footnote"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Multi-Scenario Comparison Matrix + 5x5 Sensitivity Matrix + Single-Factor Operating Sensitivities -->
+    <section class="section" id="scenarios">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">MULTI-SCENARIO COMPARISON &amp; VALUATION SENSITIVITY</span>
+          <h2 class="section-title">Downside vs. Base vs. Upside Operating Cases</h2>
+          <p class="section-desc" id="scenarios-desc">
+            Precomputed 7-year comparison across distinct commercial, retention, pricing, and assumed combined doorstep &amp; 14-day return rate (covering Law 181/2018 rights) assumptions (VAT-exclusive Nominal EGP).
+          </p>
+        </div>
+
+        <div class="card scenario-matrix-card">
+          <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally &rarr;</div>
+          <div class="table-scroll">
+            <table class="data-table scenario-matrix-table" id="scenario-comparison-table" aria-label="Multi-Scenario Comparison Matrix">
+              <thead>
+                <tr>
+                  <th>Commercial Driver / Financial Metric</th>
+                  <th class="num" id="sc-col-downside">Downside</th>
+                  <th class="num is-active-col" id="sc-col-base">Base</th>
+                  <th class="num" id="sc-col-upside">Upside</th>
+                </tr>
+              </thead>
+              <tbody id="scenario-comparison-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5x5 Cost of Equity x Exit EBITDA Multiple Sensitivity Matrix -->
+        <div class="card sensitivity-card" id="sensitivity-section">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker">5&times;5 VALUATION SENSITIVITY MATRIX &middot; OPERATING DCF ENTERPRISE VALUE (EGP)</span>
+              <h3 class="card-title">Nominal Cost of Equity (K<sub>e</sub>) vs. FY2033 Exit EBITDA Multiple</h3>
+            </div>
+            <span class="pill pill-gold" id="sensitivity-scenario-pill">BASE CASE &middot; 32.91% &times; 5.0x</span>
+          </div>
+          <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally &rarr;</div>
+          <div class="table-scroll">
+            <table class="data-table sensitivity-table" id="sensitivity-matrix-table" aria-label="5 by 5 Cost of Equity versus Exit EBITDA Multiple Sensitivity Matrix">
+              <thead id="sensitivity-matrix-thead">
+                <!-- Populated dynamically -->
+              </thead>
+              <tbody id="sensitivity-matrix-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footnote" id="sensitivity-footnote"></div>
+        </div>
+
+        <!-- Single-Factor Operating-Driver Sensitivity Table (Base Case Stress Tests) -->
+        <div class="card sensitivity-card op-driver-card" id="operating-driver-section">
+          <div class="card-header">
+            <div>
+              <span class="card-kicker">SINGLE-FACTOR OPERATING-DRIVER SENSITIVITY &middot; BASE CASE STRESS TESTS</span>
+              <h3 class="card-title">Ceteris Paribus Impact of Key Commercial &amp; Unit-Economics Levers</h3>
+            </div>
+            <span class="pill pill-gold">BASE CASE &middot; 5 DRIVERS (6 STRESSES)</span>
+          </div>
+          <div class="mobile-scroll-hint" aria-hidden="true">Swipe table horizontally &rarr;</div>
+          <div class="table-scroll">
+            <table class="data-table op-driver-table" id="op-driver-table" aria-label="Single-Factor Operating-Driver Sensitivity Table">
+              <thead>
+                <tr>
+                  <th>Operating Driver (Base Case Ceteris Paribus)</th>
+                  <th class="num">Base &rarr; Stressed</th>
+                  <th class="num">Operating DCF EV</th>
+                  <th class="num">&Delta; EV vs. Base</th>
+                  <th class="num">Exit-Only Investor NPV</th>
+                  <th class="num">Nominal IRR</th>
+                  <th class="num">Peak Funding-Gap Plug</th>
+                </tr>
+              </thead>
+              <tbody id="op-driver-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footnote" id="op-driver-footnote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Selected Model Previews -->
+    <section class="section section-alt" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">WORKBOOK SCHEDULES &amp; VISUAL PREVIEW</span>
+          <h2 class="section-title">Selected Model Previews</h2>
+          <p class="section-desc">
+            <strong>Base Case Model Previews (Year-1 Monthly Excerpts &amp; 7-Year Annual Summary).</strong>
+            Click any schedule from the integrated 10-worksheet financial model to inspect statements, unit economics, and sensitivity tables at full resolution.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Full Model & Memo Access -->
+    <section class="section access-section" id="access">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">FULL MODEL &amp; MEMO ACCESS</span>
+          <h2 class="section-title">Public Showcase vs. Full Model Package</h2>
+        </div>
+
+        <div class="access-grid">
+          <div class="card access-card">
+            <div class="access-card-head">
+              <span class="pill pill-emerald">PUBLICLY AVAILABLE</span>
+              <h3>Interactive Web Showcase &amp; 3-Page Tear Sheet</h3>
+            </div>
+            <ul class="access-list">
+              <li>3-Page Executive Investment Tear Sheet (direct PDF download)</li>
+              <li>Interactive scenario explorer across precomputed Downside, Base &amp; Upside cases</li>
+              <li>Complete 7-year operating charts &amp; 84-month monthly Cash J-Curve</li>
+              <li>Undiscounted &amp; Discounted (<span id="access-ke-inline">32.91%</span> K<sub>e</sub>) LTV/CAC, 5&times;5 EV grid, and 5-driver stress tests</li>
+              <li>Selected Base Case Excel model previews with 100% zoom lightbox</li>
+            </ul>
+            <div class="access-card-foot">
+              <a href="./Gimichi_Investment_TearSheet_Public.pdf" download="Gimichi_Investment_TearSheet.pdf" class="btn btn-outline" id="access-download-pdf">
+                Download 3-Page Tear Sheet (PDF)
+              </a>
+            </div>
+          </div>
+
+          <div class="card access-card access-card-gated">
+            <div class="access-card-head">
+              <span class="pill pill-gold">AVAILABLE ON REQUEST</span>
+              <h3>Full Model &amp; Documentation Package</h3>
+            </div>
+            <ul class="access-list">
+              <li>Full unlocked 84-month 3-Statement &amp; DCF workbook (<code>.xlsx</code>)</li>
+              <li>10 integrated worksheets with dynamic Excel formulas and live scenario switching</li>
+              <li>10-page Executive Investment Memo detailing Dec 28, 2026 CBE &amp; Egyptian statutory headline anchors, IFRS 15 net revenue, and valuation</li>
+              <li>Granular monthly funnel, COGS, Cloud/AI OpEx, 2027 Cairo gross payroll (19.25% capped SI), IFRIC 21 / Law 155/2026 UHI, April CIT &amp; 28.0% Downside plug schedules</li>
+              <li>Live model walkthrough available for corporate finance, FP&amp;A, and valuation interviews</li>
+            </ul>
+            <div class="access-card-foot access-actions-row">
+              <a href="mailto:bassemelsarty@gmail.com?subject=Request%3A%20Gimichi%20Full%2084-Month%20Financial%20Model%20%28.xlsx%29&amp;body=Hi%20Bassem%2C%0A%0AI%20reviewed%20your%20Gimichi%203-Statement%20%26%20DCF%20case%20study%20and%20would%20like%20to%20request%20access%20to%20the%20full%20unlocked%2084-month%20Excel%20model%20and%2010-page%20Executive%20Investment%20Memo.%0A%0AName%3A%0ACompany%20%2F%20Role%3A" class="btn btn-primary" id="footer-mailto-cta">
+                Email Request
+              </a>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bassemelsarty@gmail.com&amp;su=Request%3A%20Gimichi%20Full%2084-Month%20Financial%20Model%20%28.xlsx%29&amp;body=Hi%20Bassem%2C%0A%0AI%20reviewed%20your%20Gimichi%203-Statement%20%26%20DCF%20case%20study%20and%20would%20like%20to%20request%20access%20to%20the%20full%20unlocked%2084-month%20Excel%20model%20and%2010-page%20Executive%20Investment%20Memo.%0A%0AName%3A%0ACompany%20%2F%20Role%3A" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="footer-email-cta">
+                Open in Gmail
+              </a>
+              <button type="button" class="btn btn-outline copy-btn" id="access-copy-email-btn">
+                Copy Email
+              </button>
+              <button type="button" class="btn btn-secondary" id="footer-request-model">
+                Request Details
+              </button>
+              <a href="https://www.linkedin.com/in/bassem-elsarty" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="footer-linkedin-cta">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Gimichi LLC &mdash; 7-Year 3-Statement Model &amp; DCF Valuation (FY2027&ndash;FY2033)</p>
+        <p class="footer-sub">Prepared by Bassem Elsarty &middot; BBA Finance</p>
+        <div class="footer-links">
+          <button type="button" class="footer-email-btn" id="footer-copy-email" title="Click to copy email address">bassemelsarty@gmail.com</button>
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://www.linkedin.com/in/bassem-elsarty" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://github.com/Elsarty" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>Hypothetical pre-launch financial modeling case study anchored to late-2026 Egyptian statutory headline rates (operational tax/VAT mechanics simplified) &mdash; not an operating business or fundraising offer.</span>
+        <span>All monetary figures in VAT-exclusive Nominal EGP &middot; Full unlocked workbook available upon request</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Request Model Modal -->
+  <div class="modal-backdrop" id="request-modal" role="dialog" aria-modal="true" aria-labelledby="request-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="card-kicker">FULL MODEL &amp; MEMO ACCESS</span>
+          <h3 id="request-modal-title">Request Full 84-Month Model (.xlsx)</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="request-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          The unlocked 84-month Excel model (<code>.xlsx</code>) and 10-page Executive Investment Memo are available directly to hiring managers, finance teams, and valuation practitioners.
+        </p>
+
+        <div class="modal-cta-row">
+          <a href="mailto:bassemelsarty@gmail.com?subject=Request%3A%20Gimichi%20Full%2084-Month%20Financial%20Model%20%28.xlsx%29&amp;body=Hi%20Bassem%2C%0A%0AI%20reviewed%20your%20Gimichi%203-Statement%20%26%20DCF%20case%20study%20and%20would%20like%20to%20request%20access%20to%20the%20full%20unlocked%2084-month%20Excel%20model%20and%2010-page%20Executive%20Investment%20Memo.%0A%0AName%3A%0ACompany%20%2F%20Role%3A" class="btn btn-primary" id="modal-mailto-cta">
+            Email Request
+          </a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bassemelsarty@gmail.com&amp;su=Request%3A%20Gimichi%20Full%2084-Month%20Financial%20Model%20%28.xlsx%29&amp;body=Hi%20Bassem%2C%0A%0AI%20reviewed%20your%20Gimichi%203-Statement%20%26%20DCF%20case%20study%20and%20would%20like%20to%20request%20access%20to%20the%20full%20unlocked%2084-month%20Excel%20model%20and%2010-page%20Executive%20Investment%20Memo.%0A%0AName%3A%0ACompany%20%2F%20Role%3A" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="modal-gmail-cta">
+            Open in Gmail
+          </a>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-row">
+            <span class="contact-label">Direct Email</span>
+            <div class="contact-value-group">
+              <button type="button" class="contact-link contact-email-btn" id="modal-email-copy-link" title="Click to copy email address">
+                bassemelsarty@gmail.com
+              </button>
+              <button type="button" class="btn btn-sm btn-outline copy-btn" id="copy-email-btn">Copy Email</button>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Direct LinkedIn</span>
+            <a href="https://www.linkedin.com/in/bassem-elsarty" target="_blank" rel="noopener noreferrer" class="contact-link" id="modal-linkedin-link">
+              linkedin.com/in/bassem-elsarty
+            </a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">GitHub Profile</span>
+            <a href="https://github.com/Elsarty" target="_blank" rel="noopener noreferrer" class="contact-link" id="modal-github-link">
+              github.com/Elsarty
+            </a>
+          </div>
+        </div>
+
+        <div class="template-box">
+          <div class="template-head">
+            <span>Request Template</span>
+            <button type="button" class="btn btn-sm btn-outline copy-btn" id="copy-template-btn">Copy Request Template</button>
+          </div>
+          <pre class="template-text" id="request-template-text">Hi Bassem,
+
+I reviewed your Gimichi 3-Statement &amp; DCF case study and would like to request access to the full unlocked 84-month Excel model and 10-page Executive Investment Memo.
+
+Name:
+Company / Role:</pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="./Gimichi_Investment_TearSheet_Public.pdf" download="Gimichi_Investment_TearSheet.pdf" class="btn btn-outline" id="modal-download-pdf">
+          Download 3-Page Tear Sheet (PDF)
+        </a>
+        <a href="https://www.linkedin.com/in/bassem-elsarty" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="modal-linkedin-cta">
+          Message on LinkedIn
+        </a>
+        <button type="button" class="btn btn-primary" data-close-modal="request-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Model Previews -->
+  <div class="modal-backdrop lightbox-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <span class="card-kicker" id="lightbox-tag">MODEL PREVIEW</span>
+          <h3 id="lightbox-title">Financial Model Preview</h3>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-sm btn-outline" id="lightbox-zoom-btn" aria-pressed="false">Zoom 100%</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" id="lightbox-raw-link">Open Full Resolution PNG</a>
+          <button type="button" class="modal-close" data-close-modal="lightbox-modal" aria-label="Close lightbox">&times;</button>
+        </div>
+      </div>
+      <div class="lightbox-stage-wrap">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous preview">&#8249;</button>
+        <div class="lightbox-stage" id="lightbox-stage">
+          <img id="lightbox-img" src="" alt="" title="Click to toggle 100% zoom" />
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next preview">&#8250;</button>
+      </div>
+      <div class="lightbox-footer">
+        <p id="lightbox-caption"></p>
+        <span class="lightbox-counter" id="lightbox-counter">1 / 4</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
